@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Huellitas Felices — Adopción de Perros</title>
+  <meta name="description" content="Encuentra a tu nuevo mejor amigo. Adopta, no compres. Formulario de adopción, galería de perros y proceso paso a paso." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" href="img/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* comienzo de diseño */
+    :root{
+      --bg:#304061; /* parte de arriba de la pagina */
+      --panel:#194abd; /* gray-900 */
+      --muted:#94a3b8; /* slate-400 */
+      --text:#e5e7eb; /* gray-200 */
+      --brand:#22c55e; /* green-500 */
+      --brand-600:#16a34a; /* green-600 */
+      --accent:#38bdf8; /* sky-400 */
+      --ring: rgba(56,189,248,.4);
+      --card:#0b1220;
+      --danger:#ef4444;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      background:linear-gradient(180deg, var(--bg), #0b1020 40%, #0a0e1a 100%);
+      color:var(--text);
+      line-height:1.6;
+    }
+    img{max-width:100%;display:block;height:auto;border-radius:1rem}
+    a{color:var(--accent);text-decoration:none}
+
+    /* Layout */
+    .container{width:min(1100px, 92%);margin-inline:auto}
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(1.2) blur(10px);
+      background:linear-gradient(180deg, rgba(15,23,42,.85), rgba(15,23,42,.55));
+      border-bottom:1px solid rgba(148,163,184,.1);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+    .brand{display:flex;gap:.7rem;align-items:center;font-weight:700}
+    .brand .logo{width:34px;height:34px;border-radius:9px;background:radial-gradient(120px 70px at 20% 20%, #49f, #2dd4bf 40%, #22c55e 80%);box-shadow:0 8px 24px rgba(34,197,94,.25)}
+    .nav a.button{padding:.55rem 1rem;border-radius:.8rem;background:var(--brand);color:#06270f;font-weight:700;border:1px solid rgba(34,197,94,.3);box-shadow:0 6px 16px rgba(34,197,94,.25)}
+    .nav a.button:hover{background:var(--brand-600)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding:3.5rem 0}
+    .hero h1{font-size:clamp(2rem, 4vw, 3.1rem);line-height:1.1;margin:.3rem 0}
+    .kicker{font-weight:600;color:var(--accent);letter-spacing:.02em}
+    .hero p{color:var(--muted);font-size:1.05rem;margin:1rem 0 1.5rem}
+    .cta{display:flex;gap:1rem;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.1rem;border-radius:1rem;
+      border:1px solid rgba(148,163,184,.18);background:linear-gradient(180deg,#0e162b,#0c1426);
+      color:var(--text);font-weight:700;box-shadow:0 8px 24px rgba(2,6,23,.45)
+    }
+    .btn.primary{background:linear-gradient(180deg, #25d366, #16a34a);color:#06270f;border-color:rgba(34,197,94,.4)}
+    .btn.primary:hover{filter:saturate(1.1) brightness(1.02)}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* Cards grid */
+    .section{padding:2.5rem 0}
+    .section h2{font-size:clamp(1.4rem, 2.6vw, 2rem);margin:0 0 .75rem}
+    .muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+    .card{background:linear-gradient(180deg,#0b1220,#0a0f1d);border:1px solid rgba(148,163,184,.12);border-radius:1.2rem;overflow:hidden}
+    .card-body{padding:1rem}
+    .badge{display:inline-block;padding:.2rem .6rem;border-radius:.6rem;border:1px solid rgba(148,163,184,.2);font-size:.8rem;color:var(--accent)}
+
+    .traits{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+    .trait{font-size:.8rem;padding:.25rem .5rem;border-radius:.5rem;background:rgba(148,163,184,.1);border:1px solid rgba(148,163,184,.15)}
+
+    /* Steps */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+    .step{padding:1rem;border:1px dashed rgba(148,163,184,.2);border-radius:1rem;background:linear-gradient(180deg,#0b1220,#0a0f1d)}
+    .step strong{display:block;margin-bottom:.35rem}
+
+    /* Form */
+    form{margin-top:1rem;background:linear-gradient(180deg,#0b1220,#0a0f1d);border:1px solid rgba(148,163,184,.12);border-radius:1.2rem;padding:1rem}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    label{font-weight:600;display:block;margin:.2rem 0}
+    input, select, textarea{
+      width:100%;padding:.85rem;border-radius:.8rem;border:1px solid rgba(148,163,184,.25);
+      background:#0a1426;color:var(--text);outline:none
+    }
+    input:focus, select:focus, textarea:focus{box-shadow:0 0 0 6px var(--ring)}
+    .help{font-size:.85rem;color:var(--muted);margin-top:.2rem}
+    .checkbox{display:flex;gap:.6rem;align-items:flex-start}
+    .actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem}
+    .danger{background:linear-gradient(180deg,#ff7070,#ef4444);color:#280a0a;border-color:rgba(239,68,68,.4)}
+
+    /* Footer */
+    footer{padding:2rem 0;color:var(--muted);border-top:1px solid rgba(148,163,184,.1);margin-top:2.5rem}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+    }
+    @media (max-width: 520px){
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+  /* fin de diseño */
+
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="logo" aria-hidden="true"></span> Huellitas Felices</div>
+      <nav>
+        <a href="#perros" class="btn">Perros</a>
+        <a href="#formulario" class="btn">Formulario</a>
+        <a href="#proceso" class="button">Quiero adoptar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="kicker">Adopta, no compres</div>
+        <h1 id="hero-title">Encuentra a tu nuevo mejor amigo 🐶</h1>
+        <p>Somos una organización dedicada a rescatar, rehabilitar y reubicar perritos en hogares responsables. Completa el formulario de adopción y da el primer paso para cambiar dos vidas.</p>
+        <div class="cta">
+          <a href="#formulario" class="btn primary">Completar formulario</a>
+          <a href="#perros" class="btn">Ver perros en adopción</a>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=1200&auto=format&fit=crop" alt="Perrito rescatado mirando a cámara" />
+      </div>
+    </section>
+
+    <!-- Perros -->
+    <section id="perros" class="section" aria-labelledby="perros-title">
+      <h2 id="perros-title">Perros en adopción</h2>
+      <p class="muted">Estos son algunos de los amigos que esperan una familia. Puedes elegir uno en el formulario.</p>
+      <div class="grid" role="list">
+        <article class="card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1200&auto=format&fit=crop" alt="Luna, perrita mestiza color miel" />
+          <div class="card-body">
+            <span class="badge">Hembra • 2 años</span>
+            <h3>Luna</h3>
+            <p class="muted">Juguetona, convive con niños y otros perros. Esterilizada y con vacunas al día.</p>
+            <div class="traits">
+              <span class="trait">Tamaño mediano</span>
+              <span class="trait">Energía media</span>
+              <span class="trait">Cariñosa</span>
+            </div>
+          </div>
+        </article>
+
+
+        <article class="card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?q=80&w=1200&auto=format&fit=crop" alt="Max, perro joven blanco y negro" />
+          <div class="card-body">
+            <span class="badge">Macho • 1 año</span>
+            <h3>Max</h3>
+            <p class="muted">Activo y obediente. Ideal para familias que disfrutan salir a caminar o correr.</p>
+            <div class="traits">
+              <span class="trait">Tamaño grande</span>
+              <span class="trait">Energía alta</span>
+              <span class="trait">Adiestrable</span>
+            </div>
+          </div>
+        </article>
+
+
+        <article class="card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1558944351-c4478e3d8b1e?q=80&w=1200&auto=format&fit=crop" alt="Nina, cachorra color café" />
+          <div class="card-body">
+            <span class="badge">Hembra • 6 meses</span>
+            <h3>Nina</h3>
+            <p class="muted">Dulce y curiosa. Aún aprende modales del hogar. Busca una familia paciente.</p>
+            <div class="traits">
+              <span class="trait">Tamaño pequeño</span>
+              <span class="trait">Energía media</span>
+              <span class="trait">Cachorra</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1558944351-c4478e3d8b1e?q=80&w=1200&auto=format&fit=crop" alt="Nina, cachorra color café" />
+          <div class="card-body">
+            <span class="badge">Hembra • 6 meses</span>
+            <h3>Nina</h3>
+            <p class="muted">Dulce y curiosa. Aún aprende modales del hogar. Busca una familia paciente.</p>
+            <div class="traits">
+              <span class="trait">Tamaño pequeño</span>
+              <span class="trait">Energía media</span>
+              <span class="trait">Cachorra</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1558944351-c4478e3d8b1e?q=80&w=1200&auto=format&fit=crop" alt="Nina, cachorra color café" />
+          <div class="card-body">
+            <span class="badge">Hembra • 6 meses</span>
+            <h3>Nina</h3>
+            <p class="muted">Dulce y curiosa. Aún aprende modales del hogar. Busca una familia paciente.</p>
+            <div class="traits">
+              <span class="trait">Tamaño pequeño</span>
+              <span class="trait">Energía media</span>
+              <span class="trait">Cachorra</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <img src="img/gato.png" alt="Nina, cachorra color café" />
+          <div class="card-body">
+            <span class="badge">Hembra • 6 meses</span>
+            <h4>Lola</h4>
+            <p class="muted">Dulce y curiosa. Aún aprende modales del hogar. Busca una familia paciente.</p>
+            <div class="traits">
+              <span class="trait">Tamaño pequeño</span>
+              <span class="trait">Energía media</span>
+              <span class="trait">Cachorra</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section id="proceso" class="section" aria-labelledby="proceso-title">
+      <h2 id="proceso-title">¿Cómo es el proceso de adopción?</h2>
+      <div class="steps">
+        <div class="step"><strong>1) Formulario</strong> Completa tus datos y elige a tu perrito.</div>
+        <div class="step"><strong>2) Entrevista</strong> Te contactamos para una breve charla y ver compatibilidad.</div>
+        <div class="step"><strong>3) Entrega responsable</strong> Firmamos acuerdo y hacemos seguimiento inicial.</div>
+      </div>
+    </section>
+
+    <!-- Formulario -->
+    <section id="formulario" class="section" aria-labelledby="form-title">
+      <h2 id="form-title">Formulario de adopción</h2>
+      <p class="muted">Los campos marcados con * son obligatorios. Tus datos serán tratados con confidencialidad.</p>
+      <form action="#" method="POST" novalidate>
+        <div class="two">
+          <div>
+            <label for="nombre">Nombre completo *</label>
+            <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre" />
+          </div>
+          <div>
+            <label for="email">Correo electrónico *</label>
+            <input id="email" name="email" type="email" required placeholder="example@gmail.com" />
+          </div>
+        </div>
+        <div class="two">
+          <div>
+            <label for="telefono">Teléfono *</label>
+            <input id="telefono" name="telefono" type="tel" required placeholder="Ej: +57 300 123 4567" pattern="^[+0-9()\-\s]{7,}$" />
+            <div class="help">Acepta números, espacios y + (mínimo 7 caracteres).</div>
+          </div>
+          <div>
+            <label for="ciudad">Ciudad / Dirección</label>
+            <input id="ciudad" name="ciudad" type="text" placeholder="Ciudad o barrio" />
+          </div>
+        </div>
+        <div class="two">
+          <div>
+            <label for="perro">Perrito de interés *</label>
+            <select id="perro" name="perro" required>
+              <option value="" disabled selected>Selecciona uno</option>
+              <option>Luna</option>
+              <option>Max</option>
+              <option>Lola</option>
+              <option>Otro / Aún no decido</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="experiencia">Experiencia con mascotas *</label>
+            <select id="experiencia" name="experiencia" required>
+              <option value="" disabled selected>Selecciona una opción</option>
+              <option>Nunca he tenido</option>
+              <option>He tenido antes</option>
+              <option>Tengo actualmente</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="motivo">¿Por qué quieres adoptar? *</label>
+          <textarea id="motivo" name="motivo" rows="4" required placeholder="Cuéntanos sobre tu hogar, rutina y por qué quieres adoptar"></textarea>
+        </div>
+        <div class="checkbox" style="margin-top:.6rem">
+          <input id="acepto" name="acepto" type="checkbox" required />
+          <label for="acepto">Acepto el <a href="#" aria-label="Ver términos de adopción">acuerdo de adopción</a> y autorizo el tratamiento de mis datos personales *</label>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit">Enviar solicitud</button>
+          <button class="btn" type="reset">Limpiar</button>
+          <a class="btn danger" href="#perros">Ver perros nuevamente</a>
+        </div>
+        <p class="help">Al enviar, nos pondremos en contacto por correo o teléfono dentro de 48 horas hábiles.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Huellitas Felices • <a href="#">Política de privacidad</a> • <a href="#">Contacto</a>
+    </div>
+  </footer>
+
+  <script>
+    // Año automático en el footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Validación básica del formulario (HTML5 ya valida, esto mejora UX)
+    document.querySelector('form').addEventListener('submit', function(e){
+      if(!this.checkValidity()){
+        e.preventDefault();
+        // Busca el primer campo inválido y enfoca
+        const firstInvalid = this.querySelector(':invalid');
+        if(firstInvalid){ firstInvalid.focus(); }
+      }
+    });
+  </script>
+</body>
+</html>
