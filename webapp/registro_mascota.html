@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Huellitas y Bigotes - Registro de Mascotas</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <h1>Huellitas y Bigotes - Gestión de Adopciones</h1>
+        <nav>
+            <a href="registro_mascota.html">Registrar Mascota</a> |
+            <!-- Petición HTTP GET hacia el Servlet para consultar el listado -->
+            <a href="MascotaServlet?accion=listar">Ver Catálogo de Mascotas (GET)</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Registrar Nueva Mascota en Adopción</h2>
+        <!-- Formulario HTML que envía parámetros por método POST al Servlet -->
+        <form action="MascotaServlet" method="POST">
+            <input type="hidden" name="accion" value="registrar">
+
+            <label for="nombre">Nombre de la mascota:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. Bigotes" required>
+
+            <label for="especie">Especie:</label>
+            <select id="especie" name="especie" required>
+                <option value="Perro">Perro</option>
+                <option value="Gato">Gato</option>
+                <option value="Otro">Otro</option>
+            </select>
+
+            <label for="raza">Raza:</label>
+            <input type="text" id="raza" name="raza" placeholder="Ej. Criollo" required>
+
+            <label for="edadMeses">Edad (en meses):</label>
+            <input type="number" id="edadMeses" name="edadMeses" min="1" required>
+
+            <label for="estadoAdopcion">Estado de adopción:</label>
+            <select id="estadoAdopcion" name="estadoAdopcion">
+                <option value="Disponible">Disponible</option>
+                <option value="En proceso">En proceso</option>
+            </select>
+
+            <button type="submit">Guardar Mascota</button>
+        </form>
+    </main>
+</body>
+</html>
